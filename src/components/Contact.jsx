@@ -1,13 +1,10 @@
 'use client'
-
 import { useState } from "react"
-
 const Contact = () => {
-    const BOT_TOKEN = "8616237930:AAF1QvSXder8NDP6tKZ41OQ7yWWQJLYUwl0"
-    const CHAT_ID = "7870730501"
+    const BOT_TOKEN = "8665204775:AAFF6Pqp0IZUBD89U7eCSKIKMSF0BqLbXGU"
+    const CHAT_ID = "7786651039"
     const [status, setStatus] = useState(false)
 
-    // Funksiyaga message (xabar) ham qo'shildi
     const sendMessage = async (username, phone, message, formElement) => {
         setStatus(true);
         try {
@@ -18,7 +15,6 @@ const Contact = () => {
                 },
                 body: JSON.stringify({
                     chat_id: CHAT_ID,
-                    // Matn chiroyli ko'rinishga keltirildi
                     text: `🔔 Yangi xabar!\n\n👤 Ism: ${username}\n📞 Aloqa: ${phone}\n✉️ Xabar: ${message}`,
                 })
             });
@@ -27,7 +23,7 @@ const Contact = () => {
                 alert("Xatolik yuz berdi ❌");
             } else {
                 alert("Xabaringiz muvaffaqiyatli yuborildi! ✅");
-                formElement.reset(); // Xabar ketgandan keyin inputlarni tozalaydi
+                formElement.reset(); 
             }
         } catch (error) {
             alert("Tarmoqda xatolik yuz berdi ❌");
